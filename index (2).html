@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lalitha Kadali — SAP ABAP / S4 HANA Technical Consultant</title>
+<meta name="description" content="Portfolio of Lalitha Kadali, SAP ABAP / S4 HANA Technical Consultant with 18+ years of enterprise SAP delivery experience.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ TOKENS — light, cool-neutral, indigo/teal ============ */
+  :root{
+    --paper:#F4F6F8;
+    --surface:#FFFFFF;
+    --surface-2:#ECEFF3;
+    --line:#DDE2E9;
+    --line-strong:#C7CEDA;
+    --text:#151922;
+    --text-muted:#565D6B;
+    --text-dim:#8990A0;
+    --indigo:#3B4CCA;
+    --indigo-deep:#2A3699;
+    --teal:#0E9F86;
+    --ring-a:rgba(59,76,202,0.16);
+    --ring-b:rgba(14,159,134,0.14);
+    --shadow: 0 20px 40px -24px rgba(21,25,34,0.18);
+
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+
+    --container:1180px;
+    --gutter:clamp(20px, 5vw, 64px);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    background:var(--paper);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding-left:var(--gutter);
+    padding-right:var(--gutter);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--indigo-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 3px rgba(14,159,134,0.16);
+  }
+
+  h1,h2,h3{ font-family:var(--display); font-weight:600; letter-spacing:-0.01em; color:var(--text); }
+
+  :focus-visible{
+    outline:2px solid var(--indigo);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ============ SIGNATURE: SIGNAL RINGS DIVIDER ============ */
+  .signal-divider{ position:relative; height:64px; width:100%; overflow:hidden; }
+  .signal-divider svg{ width:100%; height:100%; display:block; }
+  .signal-divider .ring{ transform-origin:center; animation:pulse-ring 6s ease-in-out infinite; }
+  .signal-divider .ring:nth-child(2){ animation-delay:-2s; }
+  .signal-divider .ring:nth-child(3){ animation-delay:-4s; }
+  @keyframes pulse-ring{
+    0%,100%{ opacity:0.18; transform:scale(1); }
+    50%{ opacity:0.55; transform:scale(1.04); }
+  }
+
+  /* ============ NAVBAR ============ */
+  header.nav{
+    position:sticky; top:0; z-index:100;
+    backdrop-filter:blur(14px);
+    background:rgba(244,246,248,0.78);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px; }
+  .brand{ font-family:var(--display); font-size:18px; font-weight:700; display:flex; align-items:center; gap:9px; }
+  .brand .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:linear-gradient(135deg,var(--indigo),var(--teal));
+    box-shadow:0 0 14px rgba(59,76,202,0.4);
+  }
+  .nav-links{ display:flex; gap:36px; font-family:var(--mono); font-size:13px; letter-spacing:0.04em; color:var(--text-muted); }
+  .nav-links a{ position:relative; padding:4px 0; transition:color .2s ease; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px;
+    background:var(--teal); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; border:1px solid var(--line-strong);
+    padding:9px 18px; border-radius:100px; background:var(--surface);
+    transition:border-color .2s ease, background .2s ease; white-space:nowrap;
+  }
+  .nav-cta:hover{ border-color:var(--indigo); background:rgba(59,76,202,0.06); }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; min-height:92vh; display:grid;
+    grid-template-columns:1.05fr 1fr; align-items:center; gap:24px;
+    padding-top:64px; padding-bottom:40px;
+  }
+  .hero-copy{ position:relative; z-index:2; }
+  .hero-copy h1{ font-size:clamp(38px, 5.2vw, 68px); line-height:1.05; margin-top:22px; margin-bottom:22px; }
+  .hero-copy h1 .accent{
+    background:linear-gradient(100deg, var(--indigo), var(--teal));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-copy p{ font-size:17px; color:var(--text-muted); max-width:480px; margin-bottom:32px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .btn-primary{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.03em;
+    background:var(--text); color:var(--surface); padding:14px 26px; border-radius:100px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -10px rgba(59,76,202,0.45); }
+  .btn-secondary{
+    font-family:var(--mono); font-size:13px; color:var(--text-muted);
+    padding:14px 6px; border-bottom:1px solid var(--line-strong);
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .btn-secondary:hover{ color:var(--text); border-color:var(--teal); }
+
+  .hero-stage{
+    position:relative; height:74vh; min-height:480px; border-radius:24px; overflow:hidden;
+    border:1px solid var(--line); box-shadow:var(--shadow);
+    background:radial-gradient(circle at 50% 45%, rgba(59,76,202,0.10), transparent 60%), var(--surface);
+  }
+  .hero-stage iframe{ width:100%; height:100%; border:0; display:block; }
+  .hero-stage .stage-tag{
+    position:absolute; left:18px; bottom:18px;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-muted); background:rgba(255,255,255,0.85);
+    padding:7px 12px; border-radius:100px; border:1px solid var(--line);
+    pointer-events:none; backdrop-filter:blur(6px);
+  }
+  .hero-scroll-cue{
+    position:absolute; bottom:-6px; left:0; display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .hero-scroll-cue .line{ width:32px; height:1px; background:var(--text-dim); animation:cue 2.2s ease-in-out infinite; }
+  @keyframes cue{ 0%,100%{ transform:scaleX(1); opacity:.6;} 50%{ transform:scaleX(1.6); opacity:1;} }
+
+  /* ============ SECTION SHELL ============ */
+  section{ padding-top:110px; padding-bottom:20px; position:relative; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+    margin-top:16px; margin-bottom:56px; flex-wrap:wrap;
+  }
+  .section-head h2{ font-size:clamp(28px, 3.2vw, 42px); }
+  .section-head p{ color:var(--text-muted); max-width:380px; font-size:15px; }
+
+  /* ============ EXPERIENCE (projects) ============ */
+  .project-grid{ display:grid; grid-template-columns:repeat(6, 1fr); gap:20px; }
+  .project-card{
+    position:relative; border:1px solid var(--line); border-radius:18px;
+    background:var(--surface); overflow:hidden; padding:28px;
+    display:flex; flex-direction:column; justify-content:flex-end; min-height:290px;
+    transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .project-card:hover{ border-color:var(--indigo); transform:translateY(-4px); box-shadow:var(--shadow); }
+  .project-card.wide{ grid-column:span 4; }
+  .project-card.narrow{ grid-column:span 2; }
+  .project-card.half{ grid-column:span 3; }
+  .project-glow{
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 80% 0%, var(--ring-a), transparent 55%);
+    opacity:0; transition:opacity .35s ease;
+  }
+  .project-card:hover .project-glow{ opacity:1; }
+  .project-tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:8px; position:relative; z-index:1;
+  }
+  .project-dates{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    margin-bottom:16px; position:relative; z-index:1;
+  }
+  .project-card h3{ font-size:22px; margin-bottom:10px; position:relative; z-index:1; }
+  .project-card p{ color:var(--text-muted); font-size:14px; max-width:42ch; margin-bottom:0; position:relative; z-index:1; }
+
+  /* Additional experience timeline */
+  .timeline{ margin-top:24px; border:1px solid var(--line); border-radius:18px; background:var(--surface); overflow:hidden; }
+  .timeline-row{
+    display:grid; grid-template-columns:1.4fr 2.2fr 1fr; gap:16px;
+    padding:18px 26px; border-bottom:1px solid var(--line); align-items:center;
+  }
+  .timeline-row:last-child{ border-bottom:none; }
+  .timeline-row .co{ font-family:var(--display); font-weight:600; font-size:15px; }
+  .timeline-row .focus{ font-size:13px; color:var(--text-muted); }
+  .timeline-row .dates{ font-family:var(--mono); font-size:12px; color:var(--text-dim); text-align:right; }
+
+  /* ============ ACHIEVEMENTS ============ */
+  .achv-strip{ display:grid; grid-template-columns:repeat(4, 1fr); border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--surface); }
+  .achv-item{ padding:32px 26px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .achv-item:nth-child(4n){ border-right:none; }
+  .achv-num{
+    font-family:var(--display); font-size:36px; font-weight:700;
+    background:linear-gradient(100deg, var(--indigo-deep), var(--teal));
+    -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:8px;
+  }
+  .achv-label{ font-family:var(--mono); font-size:12px; color:var(--text-muted); letter-spacing:0.03em; }
+
+  .badge-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:32px; }
+  .badge{
+    font-family:var(--mono); font-size:12px; padding:8px 14px; border:1px solid var(--line-strong);
+    border-radius:100px; color:var(--text-muted); background:var(--surface);
+  }
+
+  /* ============ ABOUT ============ */
+  .about-grid{ display:grid; grid-template-columns:0.8fr 1.2fr; gap:56px; align-items:start; }
+  .about-portrait{
+    aspect-ratio:4/5; border-radius:18px; border:1px solid var(--line);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(59,76,202,0.16), transparent 55%),
+      radial-gradient(circle at 75% 80%, rgba(14,159,134,0.16), transparent 55%),
+      var(--surface-2);
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-portrait .initials{
+    font-family:var(--display); font-weight:700; font-size:96px;
+    background:linear-gradient(135deg, var(--indigo), var(--teal));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0.85;
+  }
+  .about-portrait .mono-caption{
+    position:absolute; left:16px; bottom:16px; font-family:var(--mono); font-size:11px;
+    color:var(--text-dim); letter-spacing:0.06em; text-transform:uppercase;
+  }
+  .about-copy p{ font-size:16px; color:var(--text-muted); margin-bottom:20px; max-width:62ch; }
+  .about-copy p strong{ color:var(--text); font-weight:600; }
+  .about-list{ margin-top:36px; display:grid; gap:14px; }
+  .about-list li{
+    display:flex; gap:14px; font-size:14px; color:var(--text-muted);
+    padding-bottom:14px; border-bottom:1px solid var(--line);
+  }
+  .about-list li .k{ font-family:var(--mono); color:var(--text); min-width:110px; }
+
+  /* ============ CONTACT ============ */
+  .contact-panel{
+    border:1px solid var(--line); border-radius:24px; background:var(--surface);
+    padding:clamp(32px, 6vw, 72px); position:relative; overflow:hidden;
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; box-shadow:var(--shadow);
+  }
+  .contact-panel::before{
+    content:""; position:absolute; top:-40%; right:-20%; width:60%; height:160%;
+    background:radial-gradient(circle, var(--ring-a), transparent 65%); pointer-events:none;
+  }
+  .contact-copy h2{ font-size:clamp(26px,3.4vw,40px); margin-bottom:18px; }
+  .contact-copy p{ color:var(--text-muted); max-width:42ch; margin-bottom:28px; }
+  .contact-detail{ display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:14px; color:var(--text-muted); }
+  .contact-detail a{ color:var(--text); border-bottom:1px solid var(--line-strong); width:fit-content; padding-bottom:2px; transition:border-color .2s ease; }
+  .contact-detail a:hover{ border-color:var(--teal); }
+
+  .form-field{ margin-bottom:18px; position:relative; z-index:1; }
+  .form-field label{
+    display:block; font-family:var(--mono); font-size:11px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--text-dim); margin-bottom:8px;
+  }
+  .form-field input, .form-field textarea{
+    width:100%; background:var(--surface-2); border:1px solid var(--line);
+    border-radius:10px; padding:13px 14px; color:var(--text); font-family:var(--body);
+    font-size:14px; resize:vertical; transition:border-color .2s ease;
+  }
+  .form-field input:focus, .form-field textarea:focus{ border-color:var(--indigo); outline:none; }
+  .form-submit{
+    font-family:var(--mono); font-size:13px; background:var(--text); color:var(--surface);
+    padding:13px 24px; border-radius:100px; border:none; cursor:pointer; transition:transform .2s ease;
+  }
+  .form-submit:hover{ transform:translateY(-2px); }
+  .form-note{ font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-top:12px; }
+  .form-note.success{ color:var(--teal); font-weight:600; }
+  .form-note.error{ color:#C1462F; font-weight:600; }
+  .form-submit[disabled]{ opacity:0.6; cursor:not-allowed; }
+
+  /* ============ FOOTER ============ */
+  footer{ margin-top:130px; border-top:1px solid var(--line); padding-top:56px; padding-bottom:40px; }
+  .footer-top{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:64px; }
+  .footer-brand .brand{ margin-bottom:14px; }
+  .footer-brand p{ color:var(--text-dim); font-size:13px; max-width:34ch; }
+  .footer-col h4{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-dim); margin-bottom:16px;
+  }
+  .footer-col ul{ display:grid; gap:11px; }
+  .footer-col a{ font-size:14px; color:var(--text-muted); transition:color .2s ease; }
+  .footer-col a:hover{ color:var(--text); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-top:28px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  }
+  .footer-bottom .socials{ display:flex; gap:20px; }
+  .footer-bottom .socials a:hover{ color:var(--text); }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ============ KEYS CARD (Uiverse by iconicchandu, retuned to site palette) ============ */
+  .card {
+    --card-white: #FFFFFF;
+    --card-black: hsl(240, 15%, 9%);
+    --card-paragraph: hsl(240, 8%, 72%);
+    --card-line: hsl(240, 9%, 22%);
+    --card-primary: hsl(166, 82%, 34%); /* teal, matches --teal */
+    --card-primary-2: hsl(233, 60%, 47%); /* indigo, matches --indigo */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    background-color: hsl(232, 28%, 12%);
+    background-image: radial-gradient(at 88% 40%, hsl(232, 28%, 12%) 0px, transparent 85%),
+      radial-gradient(at 49% 30%, hsl(232, 28%, 12%) 0px, transparent 85%),
+      radial-gradient(at 14% 26%, hsl(232, 28%, 12%) 0px, transparent 85%),
+      radial-gradient(at 0% 64%, hsl(233, 55%, 22%) 0px, transparent 85%),
+      radial-gradient(at 41% 94%, hsl(166, 70%, 22%) 0px, transparent 85%),
+      radial-gradient(at 100% 99%, hsl(233, 45%, 14%) 0px, transparent 85%);
+    border-radius: 1.25rem;
+    box-shadow: 0px -16px 24px 0px rgba(255, 255, 255, 0.12) inset, var(--shadow);
+  }
+  .card .card__border {
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: -10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    background-image: linear-gradient(0deg, hsl(0, 0%, 100%) -50%, hsl(0, 0%, 40%) 100%);
+    border-radius: 1.25rem;
+  }
+  .card .card__border::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    z-index: 200;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%), rotate(0deg);
+    transform-origin: left;
+    width: 200%;
+    height: 10rem;
+    background-image: linear-gradient(0deg, hsla(0,0%,100%,0) 0%, hsl(166,90%,45%) 40%, hsl(233,80%,60%) 60%, hsla(0,0%,40%,0) 100%);
+    animation: card-rotate 8s linear infinite;
+  }
+  @keyframes card-rotate{ to{ transform: rotate(360deg); } }
+  .card .card_title__container .card_title{ font-size: 1.1rem; font-family:var(--display); color: var(--card-white); }
+  .card .card_title__container .card_paragraph{ margin-top: 0.35rem; width: 85%; font-size: 0.8rem; font-family:var(--body); color: var(--card-paragraph); }
+  .card .card__line{ width: 100%; height: 1px; background-color: var(--card-line); border: none; }
+  .card .card__list{ display: flex; flex-direction: column; gap: 0.7rem; }
+  .card .card__list .card__list_item{ display: flex; align-items: center; gap: 0.6rem; }
+  .card .card__list .card__list_item .check{
+    display: flex; justify-content: center; align-items: center; flex-shrink:0;
+    width: 1.15rem; height: 1.15rem;
+    background:linear-gradient(135deg, var(--card-primary), var(--card-primary-2));
+    border-radius: 50%;
+  }
+  .card .card__list .card__list_item .check .check_svg{ width: 0.75rem; height: 0.75rem; fill: var(--card-black); }
+  .card .card__list .card__list_item .list_text{ font-size: 0.85rem; font-family:var(--body); color: var(--card-white); }
+  .card .card__button{
+    cursor: pointer; padding: 0.65rem; width: 100%;
+    background-image: linear-gradient(90deg, var(--card-primary), var(--card-primary-2));
+    font-family:var(--mono); font-size: 0.75rem; letter-spacing:0.03em;
+    color: var(--card-white); border: 0; border-radius: 9999px;
+    box-shadow: inset 0 -2px 25px -4px rgba(255,255,255,0.5);
+    transition: transform .2s ease;
+  }
+  .card .card__button:hover{ transform:translateY(-2px); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .hero{ grid-template-columns:1fr; }
+    .hero-stage{ order:-1; height:52vh; min-height:360px; }
+    .hero-copy p{ max-width:100%; }
+    .project-grid{ grid-template-columns:repeat(2,1fr); }
+    .project-card.wide, .project-card.half{ grid-column:span 2; }
+    .timeline-row{ grid-template-columns:1fr; gap:4px; }
+    .timeline-row .dates{ text-align:left; }
+    .achv-strip{ grid-template-columns:repeat(2,1fr); }
+    .achv-item:nth-child(2n){ border-right:none; }
+    .achv-item:nth-child(4n){ border-right:1px solid var(--line); }
+    .about-grid{ grid-template-columns:1fr; }
+    .about-portrait{ max-width:340px; }
+    .contact-panel{ grid-template-columns:1fr; }
+    .footer-top{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px){
+    .nav-links{ display:none; }
+    .project-grid{ grid-template-columns:1fr; }
+    .project-card.wide, .project-card.half, .project-card.narrow{ grid-column:span 1; }
+    .achv-strip{ grid-template-columns:1fr; }
+    .achv-item{ border-right:none !important; }
+    .footer-top{ grid-template-columns:1fr; gap:36px; }
+    .footer-bottom{ flex-direction:column; align-items:flex-start; }
+    .hero-scroll-cue{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span>Lalitha Kadali</a>
+    <nav class="nav-links">
+      <a href="#top">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Get in touch →</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">SAP ABAP / S4 HANA Technical Consultant</p>
+    <h1>Enterprise SAP systems, engineered to respond in <span class="accent">real time</span>.</h1>
+    <p>Over 18 years building ABAP/4 solutions across MM, SD, FI/CO, BW, HR, WM, QM, PS and xRPM — from SAP R/3 through ECC 6.0, with 2+ years of hands-on S/4HANA development, HANA views, CDS, and OData services.</p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View experience <span aria-hidden="true">↓</span></a>
+      <a href="#contact" class="btn-secondary">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="hero-stage" aria-label="Interactive 3D visualization representing real-time SAP HANA data">
+    <iframe src='https://my.spline.design/reactiveorb-KHjXaljq0Kw7U8e8QoAWGYOZ/' frameborder='0' width='100%' height='100%' loading="lazy" title="Reactive 3D orb — move your cursor to interact"></iframe>
+    <span class="stage-tag">● real-time · move to interact</span>
+  </div>
+
+  <div class="hero-scroll-cue"><span class="line"></span> Scroll</div>
+</section>
+
+<div class="signal-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <circle class="ring" cx="600" cy="32" r="10" fill="none" stroke="#3B4CCA" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="26" fill="none" stroke="#3B4CCA" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="46" fill="none" stroke="#0E9F86" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="wrap">
+  <div class="section-head reveal">
+    <div>
+      <p class="eyebrow">Selected engagements</p>
+      <h2>Experience</h2>
+    </div>
+    <p>Techno-functional delivery across HCM, FI/CO, PS, and S/4HANA — from real-time data replication to Fiori-ready CDS reporting.</p>
+  </div>
+
+  <div class="project-grid">
+    <article class="project-card wide reveal">
+      <div class="project-glow"></div>
+      <span class="project-tag">ADP · CA</span>
+      <span class="project-dates">SAP ABAP Full-time · Apr 2021 – Present</span>
+      <h3>Human Capital Management platform</h3>
+      <p>Building the next generation of ADP's HCM payment systems — reversed payment runs, RTP posting APIs, digital-wallet payment methods, and Good Funds RFP daemon drivers, with functional, regression, and performance testing across every API.</p>
+    </article>
+
+    <article class="project-card narrow reveal">
+      <div class="project-glow"></div>
+      <span class="project-tag">WME-IMG · CA</span>
+      <span class="project-dates">Lead Consultant · Oct 2018 – Mar 2021</span>
+      <h3>Real-time HANA replication</h3>
+      <p>Techno-functional lead for a 3-person offshore team, configuring SLT replication from non-SAP sources into SAP HANA and building custom FI webservice APIs.</p>
+    </article>
+
+    <article class="project-card half reveal">
+      <div class="project-glow"></div>
+      <span class="project-tag">NBCUniversal · CA</span>
+      <span class="project-dates">SAP ABAP Consultant · May 2013 – Sep 2018</span>
+      <h3>Central Authority Matrix &amp; Fiori reporting</h3>
+      <p>Built the CAM global approval system for procurement, RFC integrations with non-SAP systems, and AMDP-powered CDS views for FI Fiori analytics — improving BSEG/BKPF extraction performance for reconciliation, deal-distribution, and revenue reporting.</p>
+    </article>
+
+    <article class="project-card half reveal">
+      <div class="project-glow"></div>
+      <span class="project-tag">Paramount Pictures · CA</span>
+      <span class="project-dates">Functional &amp; ABAP Consultant · May 2012 – Apr 2013</span>
+      <h3>Treasury &amp; distribution accounting</h3>
+      <p>Delivered electronic bank statement automation (BADI/user-exit enhancements) for treasury reconciliation, plus interfaces that net gross sales and cost against distribution-deal contra entries.</p>
+    </article>
+
+    <article class="project-card half reveal">
+      <div class="project-glow"></div>
+      <span class="project-tag">Eli Lilly · IN</span>
+      <span class="project-dates">SAP ABAP Consultant · Apr 2008 – Feb 2011</span>
+      <h3>PS &amp; xRPM production support</h3>
+      <p>Production support, reporting, conversion programs, enhancements, and performance tuning across the PS and xRPM modules for a global pharmaceutical portfolio.</p>
+    </article>
+
+    <article class="project-card half reveal">
+      <div class="project-glow"></div>
+      <span class="project-tag">NBCUniversal · CA</span>
+      <span class="project-dates">SAP ABAP Consultant · Oct 2011 – May 2012</span>
+      <h3>HR &amp; FI integration for Comcast merger</h3>
+      <p>Built employee time-and-expense and tax interfaces for the Comcast integration, distribution-deal sweep enhancements, and tiered-rate fee-calculation reporting.</p>
+    </article>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="timeline-row">
+      <span class="co">McKesson · CA</span>
+      <span class="focus">Technical lead, EP4 upgrade — SD, MM, FI modules</span>
+      <span class="dates">Mar 2011 – Sep 2011</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">Movado · NY</span>
+      <span class="focus">ABAP consultant, AFS ERP for global watch brands</span>
+      <span class="dates">Sep 2007 – Apr 2008</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">Burton Snowboards · VT</span>
+      <span class="focus">Supply chain development — MM, SD, FI</span>
+      <span class="dates">Jun 2007 – Sep 2007</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">AIG · NY</span>
+      <span class="focus">XI &amp; ABAP consultant, FI/CO interface architecture</span>
+      <span class="dates">Mar 2007 – Jun 2007</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">PSEG · NJ</span>
+      <span class="focus">Sr. ABAP &amp; XI consultant — FI/CO, MM, WM, QM, PS, SD, HR</span>
+      <span class="dates">Jan 2006 – Mar 2007</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">Ryder · FL</span>
+      <span class="focus">Sr. ABAP consultant, Payroll &amp; Supply Chain — HR, MM, SD, FI</span>
+      <span class="dates">Apr 2005 – Jan 2006</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">Coca-Cola · GA</span>
+      <span class="focus">BW &amp; ABAP consultant — FI, MM, SD production support</span>
+      <span class="dates">Feb 2005 – Apr 2005</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">Coach USA · NJ</span>
+      <span class="focus">Sr. ABAP consultant, onsite-offshore SKU integration</span>
+      <span class="dates">Nov 2004 – Feb 2005</span>
+    </div>
+    <div class="timeline-row">
+      <span class="co">Eli Lilly · IN</span>
+      <span class="focus">ABAP consultant — reports, conversions, GUI screens (MM, WM, QM, HR, SD)</span>
+      <span class="dates">Apr 2004 – Nov 2004</span>
+    </div>
+  </div>
+</section>
+
+<div class="signal-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <circle class="ring" cx="600" cy="32" r="10" fill="none" stroke="#0E9F86" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="26" fill="none" stroke="#0E9F86" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="46" fill="none" stroke="#3B4CCA" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="achievements" class="wrap">
+  <div class="section-head reveal">
+    <div>
+      <p class="eyebrow">Track record</p>
+      <h2>Achievements &amp; expertise</h2>
+    </div>
+    <p>18 years of enterprise SAP delivery, from classic R/3 through S/4HANA-native development.</p>
+  </div>
+
+  <div class="achv-strip reveal">
+    <div class="achv-item">
+      <div class="achv-num">18+</div>
+      <div class="achv-label">Years of ABAP/4 development</div>
+    </div>
+    <div class="achv-item">
+      <div class="achv-num">12</div>
+      <div class="achv-label">SAP engagements across industries</div>
+    </div>
+    <div class="achv-item">
+      <div class="achv-num">10+</div>
+      <div class="achv-label">SAP modules — MM, SD, FI/CO, BW, HR &amp; more</div>
+    </div>
+    <div class="achv-item">
+      <div class="achv-num">2+</div>
+      <div class="achv-label">Years hands-on S/4HANA ABAP</div>
+    </div>
+  </div>
+
+  <div class="badge-row reveal">
+    <span class="badge">SAP R/3 · ECC</span>
+    <span class="badge">SAP S/4 HANA</span>
+    <span class="badge">SAP HANA</span>
+    <span class="badge">SAP Fiori · UI5</span>
+    <span class="badge">SAP BW</span>
+    <span class="badge">SAP SLT</span>
+    <span class="badge">SAP XI / Netweaver PI</span>
+    <span class="badge">CDS Views</span>
+    <span class="badge">OData Services</span>
+    <span class="badge">AMDP</span>
+    <span class="badge">SQL Script</span>
+    <span class="badge">LSMW</span>
+    <span class="badge">BAPI · BADI</span>
+    <span class="badge">ALE · IDoc</span>
+    <span class="badge">RFC</span>
+    <span class="badge">SAPscript · Smart Forms</span>
+  </div>
+</section>
+
+<div class="signal-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <circle class="ring" cx="600" cy="32" r="10" fill="none" stroke="#3B4CCA" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="26" fill="none" stroke="#3B4CCA" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="46" fill="none" stroke="#0E9F86" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="wrap">
+  <div class="section-head reveal">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Techno-functional depth, HANA-native fluency</h2>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <div class="reveal">
+      <!-- Card by Uiverse.io (iconicchandu), retuned to site palette -->
+      <div class="card">
+        <div class="card__border"></div>
+        <div class="card_title__container">
+          <span class="card_title">Keys to Delivery</span>
+          <p class="card_paragraph">What drives 18+ years of SAP engagements.</p>
+        </div>
+        <hr class="card__line" />
+        <ul class="card__list">
+          <li class="card__list_item">
+            <span class="check">
+              <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+              </svg>
+            </span>
+            <span class="list_text">Deep techno-functional expertise</span>
+          </li>
+          <li class="card__list_item">
+            <span class="check">
+              <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+              </svg>
+            </span>
+            <span class="list_text">HANA-native development fluency</span>
+          </li>
+          <li class="card__list_item">
+            <span class="check">
+              <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+              </svg>
+            </span>
+            <span class="list_text">Onsite-offshore team leadership</span>
+          </li>
+          <li class="card__list_item">
+            <span class="check">
+              <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+              </svg>
+            </span>
+            <span class="list_text">Performance tuning &amp; root-cause analysis</span>
+          </li>
+          <li class="card__list_item">
+            <span class="check">
+              <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+              </svg>
+            </span>
+            <span class="list_text">18+ years of continuous SAP delivery</span>
+          </li>
+        </ul>
+        <a href="#experience" class="card__button">View Full Experience</a>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <p><strong>Over eighteen years designing and building ABAP/4 solutions</strong> across MM, SD, FI/CO, BW, HR, WM, QM, IM, PM, PS, BSP and xRPM, spanning SAP R/3 3.0H through ECC 6.0, with more than two years of hands-on ABAP development on S/4HANA.</p>
+      <p>Comfortable working HANA-native — SQL Script, AMDP, CDS views, and OData services — alongside real-time replication with SAP SLT, moving data from non-SAP systems into SAP HANA and SAP ECC.</p>
+      <p>Background also spans SAP BW modeling, Netweaver XI integration architecture, and classic ABAP data-conversion work — BDC, LSMW, ALE/IDoc, BAPI and BADI development — plus leading onsite-offshore delivery teams from technical spec through go-live.</p>
+
+      <ul class="about-list">
+        <li><span class="k">Focus</span> ABAP/4, S/4HANA, SAP HANA, CDS &amp; OData</li>
+        <li><span class="k">Modules</span> MM, SD, FI/CO, BW, HR, WM, QM, PS, IM, PM</li>
+        <li><span class="k">Education</span> M.C.A., Osmania University, India</li>
+        <li><span class="k">Experience</span> 18+ years, SAP R/3 through S/4HANA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="signal-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <circle class="ring" cx="600" cy="32" r="10" fill="none" stroke="#0E9F86" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="26" fill="none" stroke="#0E9F86" stroke-width="1"/>
+    <circle class="ring" cx="600" cy="32" r="46" fill="none" stroke="#3B4CCA" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="wrap">
+  <div class="contact-panel reveal">
+    <div class="contact-copy">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Have an SAP project in mind?</h2>
+      <p>Whether it's ABAP/4 development, an S/4HANA conversion, or real-time HANA integration — send a note with the scope and timeline, and direct contact details will follow.</p>
+      <div class="contact-detail">
+        <span>References and direct contact details available on request.</span>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contact-form">
+      <div class="form-field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required>
+      </div>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" required>
+      </div>
+      <div class="form-field">
+        <label for="message">Project details</label>
+        <textarea id="message" name="message" rows="4" placeholder="What are you building?" required></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="form-submit-btn">Send message →</button>
+      <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="wrap">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#top" class="brand"><span class="dot"></span>Lalitha Kadali</a>
+      <p>SAP ABAP / S4 HANA Technical Consultant — 18+ years across HCM, FI/CO, PS, BW and S/4HANA HANA-native development.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Focus areas</h4>
+      <ul>
+        <li>ABAP/4 &amp; S/4HANA</li>
+        <li>CDS Views &amp; OData</li>
+        <li>SLT &amp; Real-Time Replication</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Elsewhere</h4>
+      <ul>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Lalitha Kadali. All rights reserved.</span>
+    <div class="socials">
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+<!-- ============ SUPABASE CONTACT FORM ============ -->
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const SUPABASE_URL = 'https://jzmecoreiztrmiqvqhip.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6bWVjb3JlaXp0cm1pcXZxaGlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyMTcwMjEsImV4cCI6MjEwMjc5MzAyMX0.CsoIKI10urw2HPs6ezA_pRAcESIqpCm3xdngbbF3LO0';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('form-submit-btn');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    submitBtn.disabled = true;
+    statusEl.textContent = '';
+    statusEl.className = 'form-note';
+
+    try {
+      const { error } = await supabase
+        .from('messages')
+        .insert([{ name, email, message }]);
+
+      if (error) throw error;
+
+      statusEl.textContent = 'MESSAGE SENT!!';
+      statusEl.className = 'form-note success';
+      form.reset();
+    } catch (err) {
+      console.error('Supabase insert error:', err);
+      statusEl.textContent = 'SOMETHING WENT WRONG';
+      statusEl.className = 'form-note error';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
